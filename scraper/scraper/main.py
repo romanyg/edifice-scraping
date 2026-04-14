@@ -1,10 +1,16 @@
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 
+import json
+
 
 def main():
     print("Starting the scraping process..")
-    scrape_site()
+    scraped_properties = scrape_site()
+
+    with open("listings.json", "w", encoding="utf-8") as f:
+        json.dump(scraped_properties, f)
+
     print("Scraping finished successfully")
 
 

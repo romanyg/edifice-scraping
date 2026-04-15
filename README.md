@@ -10,6 +10,7 @@ This project consists of two components:
 ```
 cd scraper
 poetry install --no-root
+playwright install
 python scraper/main.py
 ```
 ### API

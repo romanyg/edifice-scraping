@@ -13,16 +13,21 @@ router.get("/", (req, res) => {
 
     const { minPrice, maxPrice, location } = req.query;
 
+    // helper to normalize price
+    const parsePrice = (price) => {
+    return Number(String(price).replace(/,/g, ""));
+    };
+
     // Filter by price
     if (minPrice) {
       listings = listings.filter(
-        (item) => Number(item.price) >= Number(minPrice)
+        (item) => parsePrice(item.price) >= Number(minPrice)
       );
     }
 
     if (maxPrice) {
       listings = listings.filter(
-        (item) => Number(item.price) <= Number(maxPrice)
+        (item) => parsePrice(item.price) <= Number(maxPrice)
       );
     }
 
